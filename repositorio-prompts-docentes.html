@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repositorio de Prompts Docentes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --ink: #1a1208;
+    --ink-soft: #5a4e3a;
+    --accent: #d4440c;
+    --accent2: #2d6a4f;
+    --accent3: #e8a020;
+    --accent4: #7b3fa0;
+    --accent5: #1a6b9a;
+    --accent6: #c0392b;
+    --border: #e0d8cc;
+    --tag-bg: #f0ebe2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: #faf7f2;
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--accent3);
+    opacity: 0.10;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--accent3);
+  }
+
+  header p {
+    font-size: 1rem;
+    color: #c8c0b0;
+    max-width: 560px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent3);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: #8a8070;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* SEARCH */
+  .search-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .search-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    padding: 11px 16px 11px 42px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="search"]:focus {
+    border-color: var(--accent);
+  }
+
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+  }
+
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-number {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.15;
+    min-width: 36px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .section-icon {
+    font-size: 1.3rem;
+  }
+
+  .section-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    line-height: 1.6;
+    max-width: 680px;
+  }
+
+  /* PROMPT CARDS */
+  .prompts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prompt-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .prompt-card:hover {
+    border-color: #c0b8a8;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+
+  .prompt-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .prompt-label {
+    flex: 1;
+  }
+
+  .prompt-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .prompt-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--ink-soft);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .tag.nivel { background: #e8f4fd; color: #1a5f8a; }
+  .tag.area { background: #edf7ee; color: #1a5c2a; }
+
+  .toggle-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    color: var(--ink-soft);
+  }
+
+  .prompt-card.open .toggle-btn {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+    transform: rotate(45deg);
+  }
+
+  .prompt-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .prompt-card.open .prompt-body {
+    display: block;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .prompt-text {
+    background: #f5f0e8;
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ink);
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0 12px;
+    white-space: pre-wrap;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .copy-btn:hover { background: #333; }
+  .copy-btn.copied { background: var(--accent2); }
+
+  .variant-section {
+    margin-top: 14px;
+  }
+
+  .variant-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .variant-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .variant-chip {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    background: var(--tag-bg);
+    color: var(--ink-soft);
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+
+  .variant-chip:hover {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 80px 32px;
+    color: var(--ink-soft);
+  }
+
+  .empty-state .big-emoji { font-size: 3rem; margin-bottom: 16px; }
+  .empty-state p { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--border);
+  }
+
+  /* SECTION ACCENT COLORS */
+  .section[data-cat="planificacion"] .section-number { color: var(--accent); }
+  .section[data-cat="diferenciacion"] .section-number { color: var(--accent2); }
+  .section[data-cat="evaluacion"] .section-number { color: var(--accent4); }
+  .section[data-cat="familias"] .section-number { color: var(--accent3); }
+  .section[data-cat="materiales"] .section-number { color: var(--accent5); }
+  .section[data-cat="lengua"] .section-number { color: var(--accent6); }
+  .section[data-cat="matematica"] .section-number { color: var(--accent); }
+  .section[data-cat="sociales"] .section-number { color: var(--accent2); }
+  .section[data-cat="naturales"] .section-number { color: var(--accent3); }
+  .section[data-cat="pensamiento"] .section-number { color: var(--accent4); }
+  .section[data-cat="aula"] .section-number { color: var(--accent5); }
+  .section[data-cat="digital"] .section-number { color: var(--accent6); }
+  .section[data-cat="inclusion"] .section-number { color: var(--accent); }
+  .section[data-cat="inicial"] .section-number { color: var(--accent3); }
+  .section[data-cat="secundario"] .section-number { color: var(--accent2); }
+
+  @media (max-width: 600px) {
+    header { padding: 32px 20px 28px; }
+    main { padding: 28px 16px 60px; }
+    .search-bar { padding: 16px 20px; }
+    .stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="header-tag">Herramienta docente</span>
+    <h1>Repositorio de<br><em>Prompts</em> para Docentes</h1>
+    <p>Prompts pedagógicos listos para usar con IA. Planificaciones, evaluación, diferenciación, comunicados y mucho más.</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num" id="total-prompts">—</span>
+        <span class="stat-label">prompts listos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">15</span>
+        <span class="stat-label">categorías</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">niveles educativos</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="search-bar">
+  <div class="search-inner">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="search-input" placeholder="Buscá por tema, nivel, actividad…">
+    </div>
+    <div class="filter-chips">
+      <button class="chip active" data-filter="all">Todos</button>
+      <button class="chip" data-filter="inicial">Inicial</button>
+      <button class="chip" data-filter="primario">Primario</button>
+      <button class="chip" data-filter="secundario">Secundario</button>
+    </div>
+  </div>
+</div>
+
+<main id="main-content"></main>
+
+<footer>
+  Repositorio de Prompts Docentes · Diseñado para el trabajo pedagógico cotidiano
+</footer>
+
+<script>
+const DATA = [
+  {
+    id: "planificacion",
+    cat: "planificacion",
+    icon: "📋",
+    title: "Planificaciones",
+    desc: "Secuencias, unidades, proyectos, ABP, clases individuales, interdisciplinarios, efemérides y salidas educativas.",
+    prompts: [
+      {
+        title: "Secuencia didáctica completa",
+        tags: ["primario", "constructivismo", "evaluación"],
+        text: `Armá una secuencia didáctica de [N] clases para [grado] sobre [tema/contenido].
+Incluí:
+• Objetivos de aprendizaje claros y observables
+• Actividades de inicio–desarrollo–cierre para cada clase
+• Al menos 2 rutinas de pensamiento integradas
+• Diferenciación para tres niveles (apoyo, esperado, avanzado)
+• Evaluación formativa en el proceso y evaluación de cierre
+• Producción final de los estudiantes
+• Preguntas potentes para profundizar el pensamiento
+• Materiales necesarios y tiempos estimados
+Contexto: [describí el grupo, saberes previos, características relevantes]`,
+        variants: ["Nivel Inicial", "1° a 3° grado", "4° a 6° grado", "Secundario", "Interdisciplinario"]
+      },
+      {
+        title: "Proyecto ABP (Aprendizaje Basado en Proyectos)",
+        tags: ["primario", "secundario", "ABP"],
+        text: `Diseñá un proyecto de Aprendizaje Basado en Proyectos para [grado/nivel] sobre [temática o problema real].
+Incluí:
+• Pregunta guía o problema auténtico
+• Producción final concreta y significativa
+• Fases del proyecto con actividades detalladas
+• Contenidos curriculares involucrados (podés cruzar áreas)
+• Roles para trabajo cooperativo
+• Evaluación auténtica del proceso y del producto
+• Formas de presentación/socialización del proyecto
+• Cómo conectar con la comunidad o el entorno real
+Tiempo disponible: [semanas o clases]`,
+        variants: ["Con salida educativa", "Comunitario", "Digital", "Interdisciplinario"]
+      },
+      {
+        title: "Clase individual con inicio potente",
+        tags: ["todos los niveles", "motivación"],
+        text: `Planificá una clase de [duración] para [grado] sobre [tema], con:
+• Un inicio que active saberes previos y genere curiosidad genuina
+• Pregunta detonadora o situación problema
+• Desarrollo con actividades progresivas
+• Cierre reflexivo que visibilice el aprendizaje
+• Una rutina de pensamiento integrada
+• Diferenciación básica para distintos ritmos
+• Criterio de evaluación formativa de esa clase`,
+        variants: ["Clase de cierre de unidad", "Clase de repaso creativo", "Clase con invitado o salida"]
+      },
+      {
+        title: "Efeméride con profundidad histórica",
+        tags: ["primario", "secundario", "historia"],
+        text: `Diseñá una propuesta para trabajar [efeméride] en [grado] que vaya más allá de la conmemoración.
+Incluí:
+• Contexto histórico accesible para la edad
+• Actividad que conecte pasado con presente
+• Fuentes primarias o testimonios adaptados (si aplica)
+• Producción de los estudiantes (reflexión, obra, debate, carta, etc.)
+• Preguntas que inviten al pensamiento crítico
+• Opciones para distintos niveles de profundidad
+Duracion: [1 clase / secuencia corta]`,
+        variants: ["25 de Mayo", "9 de Julio", "24 de Marzo", "Día de la Memoria"]
+      },
+      {
+        title: "Unidad didáctica con hilo conductor",
+        tags: ["primario", "secundario", "planificación anual"],
+        text: `Armá una unidad didáctica para [área] en [grado] sobre [tema o eje], de aproximadamente [N clases].
+Incluí:
+• Fundamentación breve del recorte
+• Hilo conductor o pregunta que dé coherencia a la unidad
+• Mapa de contenidos conceptuales, procedimentales y actitudinales
+• Secuencia de actividades con gradación de complejidad
+• Evaluación diagnóstica, formativa y sumativa
+• Producción final significativa
+• Criterios de logro claros para los estudiantes`,
+        variants: ["Ciencias Sociales", "Ciencias Naturales", "Lengua", "Matemática"]
+      }
+    ]
+  },
+  {
+    id: "diferenciacion",
+    cat: "diferenciacion",
+    icon: "🎯",
+    title: "Diferenciación Pedagógica",
+    desc: "Adaptaciones para distintos niveles, inclusión, NEE, TDAH, dislexia, TEA, altas capacidades y andamiajes.",
+    prompts: [
+      {
+        title: "Adaptar actividad a tres niveles",
+        tags: ["todos los niveles", "inclusión", "NEE"],
+        text: `Tengo esta actividad: [pegá la actividad aquí]
+Adaptala para tres niveles de desempeño:
+
+NIVEL 1 – Apoyo intensivo:
+• Simplificá el texto/consigna
+• Agregá andamiajes visuales o gráficos
+• Reducí la cantidad de pasos
+• Indicá qué tipo de acompañamiento necesita
+
+NIVEL 2 – Nivel esperado:
+• La actividad base con ajustes de claridad
+• Preguntas guía que orienten sin dar la respuesta
+
+NIVEL 3 – Avanzado/Ampliación:
+• Complejizá el desafío cognitivo
+• Pedí transferencia, análisis o creación
+• Conectá con otros contenidos o problemáticas reales`,
+        variants: ["Para TEA", "Para TDAH", "Para dislexia", "Para altas capacidades"]
+      },
+      {
+        title: "Andamiajes para escritura",
+        tags: ["primario", "lengua", "andamiaje"],
+        text: `Necesito andamiajes para que estudiantes de [grado] puedan escribir [tipo de texto].
+Diseñá:
+• Un esqueleto de texto con frases de inicio y conectores
+• Un banco de palabras temático
+• Un organizador gráfico para planificar antes de escribir
+• Preguntas guía que orienten el proceso de escritura
+• Criterios de evaluación en lenguaje accesible para el alumno
+Nivel del grupo: [describí brevemente]`,
+        variants: ["Texto informativo", "Carta", "Cuento", "Argumentativo", "Descripción"]
+      },
+      {
+        title: "Adaptación para estudiante con TDAH",
+        tags: ["primario", "TDAH", "inclusión"],
+        text: `Tengo un estudiante de [grado] con TDAH. Adaptá estas estrategias para la siguiente actividad: [describí la actividad].
+
+Necesito:
+• Versión con instrucciones divididas en pasos cortos y numerados
+• Sugerencias para el ambiente físico y la organización del espacio
+• Estrategias de activación antes de la tarea
+• Formas de presentar la producción final (alternativas al escrito largo)
+• Señales visuales o recordatorios útiles
+• Cómo involucrar al estudiante en el diseño de su propio apoyo`,
+        variants: ["TEA", "Dislexia", "Discapacidad intelectual leve", "Baja visión"]
+      },
+      {
+        title: "Propuesta para altas capacidades",
+        tags: ["primario", "secundario", "altas capacidades"],
+        text: `Tengo estudiantes con altas capacidades en [grado]. Diseñá una ampliación para el tema [contenido] que:
+• Profundice sin adelantar contenidos del próximo año
+• Promueva pensamiento divergente y creativo
+• Incluya investigación autónoma con preguntas abiertas
+• Conecte el tema con problemáticas reales o interdisciplinarias
+• Desafíe cognitivamente sin generar frustración en el grupo
+• Incluya una producción que pueda enriquecer al resto de la clase`,
+        variants: ["Con mentor externo", "Proyecto autónomo", "Enseñanza entre pares"]
+      }
+    ]
+  },
+  {
+    id: "evaluacion",
+    cat: "evaluacion",
+    icon: "📊",
+    title: "Rúbricas y Evaluación",
+    desc: "Rúbricas analíticas y holísticas, listas de cotejo, autoevaluación, coevaluación y devoluciones formativas.",
+    prompts: [
+      {
+        title: "Rúbrica analítica con 4 niveles",
+        tags: ["todos los niveles", "evaluación formativa"],
+        text: `Armá una rúbrica analítica para evaluar [tarea/producción] en [grado].
+Criterios a incluir: [listá 3 a 5 criterios relevantes].
+Niveles: Avanzado – Alcanzado – En proceso – Requiere acompañamiento.
+
+Requisitos de la rúbrica:
+• Lenguaje positivo (qué hace el estudiante, no qué le falta)
+• Descriptores concretos y observables
+• Sin términos ambiguos (no "a veces", "más o menos", "bien")
+• Diferencia real entre niveles consecutivos
+• Alineada con los objetivos de la actividad
+• Posibilidad de autoevaluación por parte del estudiante`,
+        variants: ["Exposición oral", "Texto escrito", "Proyecto grupal", "Trabajo práctico", "Producción artística"]
+      },
+      {
+        title: "Lista de cotejo para proceso de aprendizaje",
+        tags: ["primario", "evaluación formativa"],
+        text: `Creá una lista de cotejo para hacer seguimiento del proceso de [contenido/habilidad] en [grado].
+Que incluya:
+• 8 a 12 indicadores observables (sí/en proceso/no todavía)
+• Indicadores de proceso, no solo de producto final
+• Espacio para observaciones cualitativas
+• Formulación en positivo
+• Agrupados por dimensión (conceptual, procedimental, actitudinal)
+• Versión simplificada para que el mismo alumno lleve el registro`,
+        variants: ["Lectura", "Escritura", "Oralidad", "Trabajo cooperativo", "Pensamiento matemático"]
+      },
+      {
+        title: "Autoevaluación para estudiantes",
+        tags: ["primario", "secundario", "metacognición"],
+        text: `Diseñá una autoevaluación para que estudiantes de [grado] reflexionen sobre [tarea/proceso/período].
+Incluí:
+• 5 a 8 preguntas que promuevan metacognición genuina
+• Mix de escalas visuales (para más pequeños) y preguntas abiertas
+• Preguntas sobre el proceso, no solo el resultado
+• Una pregunta sobre qué harían diferente
+• Una sección de metas para la próxima instancia
+• Lenguaje accesible para la edad
+Usá un formato que sea fácil de completar en clase.`,
+        variants: ["Nivel Inicial", "1° a 3° grado", "4° a 6° grado", "Secundario"]
+      },
+      {
+        title: "Devolución docente formativa",
+        tags: ["todos los niveles", "feedback"],
+        text: `Escribí una devolución formativa para un estudiante de [grado] sobre [trabajo/producción].
+Lo que hizo bien: [describí fortalezas observadas]
+Lo que necesita trabajar: [describí áreas de mejora]
+
+La devolución debe:
+• Ser específica y orientada a la mejora (no solo calificatoria)
+• Usar lenguaje positivo y respetuoso
+• Mencionar logros concretos antes que las áreas de mejora
+• Incluir una pregunta que invite a la reflexión propia
+• Dar al menos una acción concreta para mejorar
+• Tener un tono cálido, como el de un docente que cree en ese estudiante`,
+        variants: ["Escrita breve", "Para portfolio", "Para reunión con familia", "Para colega co-docente"]
+      }
+    ]
+  },
+  {
+    id: "familias",
+    cat: "familias",
+    icon: "✉️",
+    title: "Comunicados a Familias",
+    desc: "Mensajes difíciles, acompañamiento, reuniones, situaciones de conducta, notas positivas y salidas educativas.",
+    prompts: [
+      {
+        title: "Comunicado sobre dificultades de aprendizaje",
+        tags: ["primario", "familias", "comunicación"],
+        text: `Redactá un comunicado para la familia de un estudiante de [grado] sobre [dificultad observada: atención, lectura, conducta, etc.].
+El tono debe ser:
+• Cálido y no alarmante
+• Profesional pero accesible
+• Centrado en el acompañamiento conjunto
+• Claro sobre lo que se observa (sin diagnósticos)
+• Con propuestas concretas de trabajo colaborativo
+Incluí: qué se observa en el aula, qué ya se está haciendo desde la escuela, qué se le pide a la familia, y una invitación al diálogo.`,
+        variants: ["Dificultades de atención", "Dificultades en lectoescritura", "Conducta disruptiva", "Aislamiento social"]
+      },
+      {
+        title: "Nota positiva para motivar",
+        tags: ["todos los niveles", "vínculo"],
+        text: `Escribí una nota breve y genuinamente cálida para la familia de [estudiante/grado] destacando [logro, avance, actitud observada].
+La nota debe:
+• Ser específica (no genérica como "es un placer tenerlo")
+• Mencionar un hecho concreto observable
+• Transmitir que el docente ve y valora al estudiante
+• Invitar a compartir el orgullo en casa
+• Tener un tono humano, no burocrático
+Máximo 8 renglones.`,
+        variants: ["Progreso académico", "Actitud solidaria", "Superación de dificultad", "Liderazgo positivo"]
+      },
+      {
+        title: "Convocatoria a reunión de padres",
+        tags: ["todos los niveles", "familias"],
+        text: `Redactá una convocatoria para una reunión de padres/familias de [grado].
+Tema de la reunión: [descripción]
+Fecha y hora: [completar]
+Incluí:
+• Presentación clara del motivo (sin generar alarma innecesaria)
+• Qué se va a tratar y qué se espera de las familias
+• Tono que comunique que son aliados, no se los convoca por problemas
+• Instrucciones prácticas (lugar, duración estimada, si traen algo)
+• Firma docente cálida`,
+        variants: ["Reunión de inicio de año", "Reunión de cierre", "Reunión por situación grupal", "Reunión informativa curricular"]
+      },
+      {
+        title: "Comunicado de salida educativa",
+        tags: ["primario", "autorización"],
+        text: `Redactá un comunicado para las familias sobre una salida educativa.
+Datos: destino [X], fecha [Y], costo [Z], qué llevar.
+Incluí:
+• Fundamentación pedagógica breve (por qué esta salida)
+• Información práctica clara
+• Autorizacion o talón a devolver
+• Pedido de acompañantes si corresponde
+• Contacto en caso de consultas
+Tono: entusiasta, informativo y organizado.`,
+        variants: ["Salida de campo", "Visita a museo", "Salida comunitaria", "Campamento"]
+      }
+    ]
+  },
+  {
+    id: "materiales",
+    cat: "materiales",
+    icon: "🎨",
+    title: "Producción de Materiales",
+    desc: "Fichas, organizadores gráficos, juegos, estaciones, tarjetas, agendas visuales e infografías.",
+    prompts: [
+      {
+        title: "Ficha de actividades diferenciada",
+        tags: ["primario", "material imprimible"],
+        text: `Creá una ficha de trabajo para [grado] sobre [tema/contenido].
+La ficha debe:
+• Tener consignas claras y accesibles
+• Incluir al menos 3 tipos de actividades diferentes (no solo completar blancos)
+• Graduar la dificultad (de menor a mayor)
+• Incluir un espacio de reflexión o metacognición al final
+• Tener elementos visuales que la hagan más amigable (describí qué imágenes o íconos incluirías)
+• Estar adaptada para [descripción del grupo]
+Formato: [A4 / media hoja / para pegar en carpeta]`,
+        variants: ["Para carpeta", "Para estaciones de aprendizaje", "Para tarea", "Repaso de unidad"]
+      },
+      {
+        title: "Organizador gráfico para comprensión",
+        tags: ["primario", "secundario", "comprensión lectora"],
+        text: `Diseñá un organizador gráfico para trabajar [texto / tema / concepto] con estudiantes de [grado].
+Incluí:
+• Estructura visual clara (describí el formato: cuadro comparativo, mapa conceptual, línea de tiempo, etc.)
+• Preguntas orientadoras para cada sección
+• Espacio para vocabulario nuevo
+• Sección de conexión con saberes previos
+• Versión más andamiada y versión más abierta
+Que sea imprimible en A4 sin depender de color.`,
+        variants: ["Mapa conceptual", "Línea de tiempo", "Cuadro comparativo", "Espina de pescado", "5 preguntas"]
+      },
+      {
+        title: "Juego didáctico para repasar contenidos",
+        tags: ["primario", "inicial", "juego"],
+        text: `Diseñá un juego didáctico para repasar [contenidos] con estudiantes de [grado].
+Incluí:
+• Nombre del juego y descripción
+• Materiales necesarios (simples, que tenga el docente)
+• Reglas claras y sencillas
+• Cómo se integra el contenido curricular
+• Variantes para más fácil y más difícil
+• Forma de organizarlo en el aula (grupal, parejas, etc.)
+• Cómo el docente evalúa mientras se juega`,
+        variants: ["Bingo conceptual", "Cartas de memoria", "Dado de preguntas", "Juego de tablero", "Estaciones"]
+      },
+      {
+        title: "Agenda visual para el aula",
+        tags: ["inicial", "primario bajo", "inclusión"],
+        text: `Diseñá el contenido de una agenda visual para el aula de [nivel/grado].
+Incluí:
+• Estructura de la rutina diaria con íconos/imágenes descriptivas
+• Secciones: bienvenida, actividades, recreo, trabajo, cierre
+• Lenguaje simple y positivo
+• Adaptaciones para estudiantes con TEA o dificultades de anticipación
+• Sugerencias de cómo usarla en clase (rutina de inicio, anticipación del día)
+• Ideas para hacerla participativa`,
+        variants: ["Nivel Inicial", "1° y 2° grado", "Con pictogramas", "Digital (para proyector)"]
+      }
+    ]
+  },
+  {
+    id: "lengua",
+    cat: "lengua",
+    icon: "📖",
+    title: "Alfabetización y Lengua",
+    desc: "Conciencia fonológica, comprensión lectora, escritura, ortografía, producción textual y alfabetización inicial.",
+    prompts: [
+      {
+        title: "Secuencia de conciencia fonológica",
+        tags: ["inicial", "1° grado", "alfabetización inicial"],
+        text: `Armá una secuencia de 5 actividades de conciencia fonológica para [nivel/grado] trabajando el sonido/letra [especificá cuál].
+Incluí:
+• Actividad oral (rimas, trabalenguas, canciones)
+• Actividad de segmentación silábica
+• Actividad de identificación del sonido (inicio, medio, final)
+• Actividad de escritura con andamiaje
+• Juego o actividad lúdica de cierre
+Cada actividad: duración aproximada, materiales, variante más sencilla y más compleja.`,
+        variants: ["Vocales", "Consonantes simples", "Sílabas trabadas", "Grupos consonánticos"]
+      },
+      {
+        title: "Comprensión lectora con texto y preguntas",
+        tags: ["primario", "comprensión lectora"],
+        text: `Para el siguiente texto: [pegá el texto aquí]
+Diseñá un trabajo de comprensión lectora para [grado] con:
+• 2 preguntas literales (información explícita)
+• 2 preguntas inferenciales (información implícita)
+• 1 pregunta de opinión fundamentada
+• 1 actividad de vocabulario en contexto
+• 1 actividad de conexión texto–mundo
+• Andamiajes para estudiantes que necesitan apoyo
+• Versión de las preguntas para estudiantes avanzados con mayor profundidad`,
+        variants: ["Texto literario", "Texto informativo", "Noticia", "Poesía", "Cuento"]
+      },
+      {
+        title: "Secuencia de escritura guiada",
+        tags: ["primario", "producción escrita"],
+        text: `Diseñá una secuencia de escritura guiada para [grado] sobre [tipo de texto: cuento, carta, informe, etc.].
+Incluí:
+• Lectura de modelos y análisis de la estructura
+• Planificación colectiva del texto
+• Escritura con andamiajes (esqueleto, banco de palabras, conectores)
+• Revisión entre pares con criterios claros
+• Reescritura y edición
+• Publicación o socialización de la producción final
+Para cada etapa: actividad concreta, tiempo estimado, rol del docente.`,
+        variants: ["Cuento", "Carta formal", "Texto informativo", "Poesía", "Noticia"]
+      },
+      {
+        title: "Actividades de oralidad y escucha",
+        tags: ["todos los niveles", "oralidad"],
+        text: `Diseñá una propuesta de trabajo oral para [grado] sobre [tema o contenido curricular].
+Incluí:
+• Situación comunicativa real o verosímil
+• Preparación previa (qué saben, qué investigar)
+• Estructura de la participación oral
+• Criterios de escucha activa para el grupo
+• Rúbrica sencilla para autoevaluar la participación
+• Estrategias para estudiantes con dificultades en la expresión oral`,
+        variants: ["Debate", "Exposición", "Entrevista", "Asamblea", "Presentación de proyecto"]
+      }
+    ]
+  },
+  {
+    id: "matematica",
+    cat: "matematica",
+    icon: "🔢",
+    title: "Matemática",
+    desc: "Numeración, cálculo mental, resolución de problemas, geometría, medidas y pensamiento matemático.",
+    prompts: [
+      {
+        title: "Situación problemática con múltiples estrategias",
+        tags: ["primario", "resolución de problemas"],
+        text: `Creá 3 situaciones problemáticas para [grado] sobre [contenido: suma, fracciones, medidas, etc.] con gradación de complejidad.
+Para cada problema incluí:
+• Contexto real o significativo para la edad
+• Datos suficientes (ni más ni menos de los necesarios)
+• Al menos 2 estrategias de resolución posibles
+• Preguntas de extensión para quien termina antes
+• Versión simplificada con datos más concretos
+• Errores frecuentes que el docente puede anticipar
+• Cómo usarlo para generar debate matemático en clase`,
+        variants: ["Suma y resta", "Multiplicación y división", "Fracciones", "Geometría", "Medidas"]
+      },
+      {
+        title: "Juego de cálculo mental",
+        tags: ["primario", "cálculo mental", "juego"],
+        text: `Diseñá un juego para trabajar el cálculo mental de [operación/contenido] con [grado].
+Incluí:
+• Nombre del juego y mecánica
+• Materiales (simples)
+• Cómo se incluye el cálculo mental
+• Progresión de dificultad dentro del juego
+• Variante para acelerar el ritmo y variante más tranquila
+• Cómo el docente lo adapta para distintos niveles
+• Propiedades matemáticas que se ponen en juego`,
+        variants: ["Suma", "Tablas de multiplicar", "Estimación", "Fracciones", "Números decimales"]
+      },
+      {
+        title: "Secuencia de geometría con material concreto",
+        tags: ["primario", "geometría"],
+        text: `Armá una secuencia de 3 clases de geometría para [grado] sobre [figuras, ángulos, cuerpos, etc.].
+Incluí:
+• Exploración con material concreto o tangrams en la primera clase
+• Sistematización y registro en la segunda
+• Aplicación y producción en la tercera
+• Vocabulario específico que se trabaja
+• Preguntas para guiar la observación y el razonamiento espacial
+• Evaluación formativa integrada
+• Conexiones con el entorno (arquitectura, naturaleza, arte)`,
+        variants: ["Figuras planas", "Cuerpos geométricos", "Ángulos", "Simetría", "Perímetro y área"]
+      }
+    ]
+  },
+  {
+    id: "sociales",
+    cat: "sociales",
+    icon: "🌍",
+    title: "Ciencias Sociales",
+    desc: "Historia, ciudadanía, gobierno, mapas, organización política, fuentes primarias, debates y pensamiento crítico.",
+    prompts: [
+      {
+        title: "Análisis de fuentes históricas",
+        tags: ["primario", "secundario", "historia"],
+        text: `Diseñá una actividad para que estudiantes de [grado] analicen [tipo de fuente: imagen, texto, mapa, testimonio] sobre [período o evento histórico].
+Incluí:
+• Preguntas de observación/lectura inicial (¿qué veo/leo?)
+• Preguntas de contextualización (¿cuándo, quién, para qué?)
+• Preguntas de interpretación (¿qué nos dice esta fuente?)
+• Preguntas de perspectiva (¿qué no nos dice? ¿quién habla, quién no?)
+• Conexión con el presente
+• Andamiajes para estudiantes que necesitan apoyo en la lectura`,
+        variants: ["Imagen histórica", "Texto de época", "Mapa histórico", "Testimonio oral", "Noticia del pasado"]
+      },
+      {
+        title: "Debate sobre tema de ciudadanía",
+        tags: ["primario", "secundario", "ciudadanía"],
+        text: `Organizá un debate para [grado] sobre [tema o dilema de ciudadanía o actualidad].
+Incluí:
+• Preparación: cómo investigar y preparar argumentos
+• Estructura del debate (turnos, tiempos, moderación)
+• Roles posibles (afirmativo, negativo, moderador, espectadores críticos)
+• Criterios de evaluación de la participación
+• Cierre reflexivo: ¿qué aprendí del que pensaba distinto?
+• Cómo adaptarlo si el grupo no está acostumbrado al debate
+• Preguntas trampolín para cuando el debate se estanca`,
+        variants: ["Medio ambiente", "Tecnología y privacidad", "Derechos y deberes", "Participación política"]
+      },
+      {
+        title: "Estudio de caso: organización del territorio",
+        tags: ["4° a 6° grado", "geografía"],
+        text: `Diseñá un estudio de caso sobre [provincia, región, ciudad o espacio] para [grado] que trabaje [contenido geográfico: organización política, recursos, población, etc.].
+Incluí:
+• Presentación del caso con datos accesibles
+• Preguntas de exploración y comparación
+• Trabajo con mapas (descripción de qué hacer con el mapa)
+• Relación entre el caso y la realidad del estudiante
+• Producción: infografía, mapa anotado, presentación oral, texto
+• Diferenciación para distintos niveles`,
+        variants: ["Municipio y provincia", "Organización federal", "Ambiente y recursos", "Población urbana y rural"]
+      }
+    ]
+  },
+  {
+    id: "naturales",
+    cat: "naturales",
+    icon: "🔬",
+    title: "Ciencias Naturales",
+    desc: "Indagación, experimentos, hipótesis, observación, cuerpo humano, ambiente, tecnología y pensamiento científico.",
+    prompts: [
+      {
+        title: "Secuencia de indagación científica",
+        tags: ["primario", "indagación"],
+        text: `Diseñá una secuencia de 3 a 4 clases usando la indagación científica para [grado] sobre [fenómeno, tema o pregunta].
+Etapas:
+1. Pregunta investigable y activación de ideas previas
+2. Diseño de la observación o experimento
+3. Registro sistemático de datos
+4. Análisis y construcción de conclusiones
+5. Comunicación de lo aprendido
+
+Para cada etapa: actividad concreta, materiales, rol del docente y del estudiante, preguntas que guíen sin dar la respuesta.`,
+        variants: ["Seres vivos", "Materia y energía", "Cuerpo humano", "Ambiente", "Tecnología simple"]
+      },
+      {
+        title: "Experimento simple con registro",
+        tags: ["primario", "inicial", "experimento"],
+        text: `Diseñá un experimento simple para [grado] sobre [concepto científico].
+Que use materiales accesibles y económicos.
+Incluí:
+• Pregunta disparadora
+• Hipótesis que los estudiantes formulan antes de hacer
+• Lista de materiales con alternativas económicas
+• Pasos del procedimiento claros y numerados
+• Tabla de registro de observaciones
+• Preguntas para guiar la conclusión
+• Cómo conectar el experimento con el contenido curricular
+• Variante más sencilla (observación sin experimento activo)`,
+        variants: ["Mezclas y soluciones", "Luz y sombras", "Plantas", "Fuerzas simples", "Estados del agua"]
+      },
+      {
+        title: "Texto científico adaptado con actividades",
+        tags: ["primario", "comprensión lectora científica"],
+        text: `Creá un texto informativo sobre [tema de CN] adaptado para [grado], acompañado de actividades.
+El texto debe:
+• Tener vocabulario accesible con términos científicos explicados en contexto
+• Incluir datos concretos y ejemplos cercanos a la vida del estudiante
+• Tener una imagen o esquema descriptivo (describí qué mostraría)
+
+Las actividades deben incluir:
+• Preguntas de comprensión literal e inferencial
+• Actividad de vocabulario específico
+• Conexión con la vida cotidiana
+• Una pregunta de investigación para profundizar`,
+        variants: ["Con imagen para analizar", "Con tabla de datos", "Comparando dos textos", "Con glosario incluido"]
+      }
+    ]
+  },
+  {
+    id: "pensamiento",
+    cat: "pensamiento",
+    icon: "🧠",
+    title: "Cultura del Pensamiento",
+    desc: "Rutinas de pensamiento, pensamiento visible, metacognición, preguntas profundas y reflexión.",
+    prompts: [
+      {
+        title: "Rutina de pensamiento integrada a contenido",
+        tags: ["todos los niveles", "pensamiento visible"],
+        text: `Integrá la rutina de pensamiento [Veo-Pienso-Me pregunto / Antes pensaba-Ahora pienso / Titular / Color-Símbolo-Imagen / Afirmar-Apoyar-Cuestionar] al trabajo con [contenido curricular específico] en [grado].
+Incluí:
+• Cómo presentar la rutina por primera vez
+• Instrucciones paso a paso
+• Ejemplos de respuestas esperadas para cada parte
+• Cómo usar las respuestas para generar diálogo en clase
+• Cómo registrar el pensamiento visible (muro, cuaderno, digital)
+• Variante más sencilla para estudiantes que recién la conocen`,
+        variants: ["Veo-Pienso-Me pregunto", "Antes pensaba / Ahora pienso", "Titular", "Color-Símbolo-Imagen", "Afirmar-Apoyar-Cuestionar"]
+      },
+      {
+        title: "Preguntas potentes para abrir el pensamiento",
+        tags: ["todos los niveles", "pensamiento crítico"],
+        text: `Generá 10 preguntas potentes para trabajar [tema o texto] con [grado].
+Las preguntas deben:
+• Incluir preguntas literales (2), inferenciales (3), de análisis (3) y de síntesis/evaluación (2)
+• No tener una única respuesta correcta (al menos las últimas 5)
+• Invitar a la discusión y al desacuerdo productivo
+• Conectar el contenido con la experiencia o el mundo del estudiante
+• Ser formuladas en lenguaje accesible pero intelectualmente desafiante
+• Ordenadas de menor a mayor profundidad`,
+        variants: ["Para apertura de tema", "Para cierre reflexivo", "Para debate", "Para texto literario", "Para evaluación oral"]
+      },
+      {
+        title: "Espacio de metacognición estructurado",
+        tags: ["primario", "secundario", "metacognición"],
+        text: `Diseñá un espacio de cierre metacognitivo para una clase / unidad de [contenido] en [grado].
+Incluí:
+• 3 a 5 preguntas que inviten a pensar sobre el propio aprendizaje
+• Una pregunta sobre el proceso (¿cómo aprendí?)
+• Una sobre las dificultades (¿qué me costó y por qué?)
+• Una sobre la transferencia (¿dónde más puedo usar esto?)
+• Formato de registro (cuaderno, exit ticket, post-it, oral)
+• Tiempo estimado (máximo 10 minutos)
+• Cómo usar esas respuestas en la próxima clase`,
+        variants: ["Exit ticket", "Diario de aprendizaje", "Oral grupal", "Post-it en muro", "Portfolio"]
+      }
+    ]
+  },
+  {
+    id: "aula",
+    cat: "aula",
+    icon: "🏫",
+    title: "Gestión del Aula",
+    desc: "Convivencia, normas, resolución de conflictos, motivación, clima de aula, cooperación y regulación emocional.",
+    prompts: [
+      {
+        title: "Construcción de acuerdos de convivencia",
+        tags: ["todos los niveles", "convivencia"],
+        text: `Diseñá una propuesta para construir los acuerdos de convivencia del aula con [grado] de manera participativa.
+Incluí:
+• Dinámica de arranque que invite a reflexionar (no solo a listar reglas)
+• Preguntas para guiar la construcción colectiva
+• Cómo pasar de "no se puede" a "nos comprometemos a…"
+• Formato visual para registrar los acuerdos
+• Ritual de firma o adhesión del grupo
+• Cómo revisarlos y ajustarlos a lo largo del año
+• Qué hacer cuando se rompe un acuerdo`,
+        variants: ["Inicio de año", "Después de un conflicto grupal", "Nivel Inicial", "Secundario"]
+      },
+      {
+        title: "Estrategia de resolución de conflictos",
+        tags: ["todos los niveles", "conflictos"],
+        text: `Diseñá una estrategia para abordar [tipo de conflicto: pelea entre estudiantes, exclusión, bullying verbal, etc.] en [grado/nivel].
+Incluí:
+• Primer paso inmediato (cómo intervenir en el momento)
+• Conversación posterior con las partes involucradas
+• Cómo involucrar al grupo sin señalar
+• Propuesta preventiva (para que no se repita)
+• Cuándo y cómo involucrar a las familias
+• Cómo cuidar al docente en situaciones emocionalmente intensas`,
+        variants: ["Conflicto entre pares", "Exclusión grupal", "Violencia verbal", "Redes sociales", "Conflicto docente-estudiante"]
+      },
+      {
+        title: "Trabajo cooperativo: roles y estructura",
+        tags: ["primario", "secundario", "cooperativo"],
+        text: `Diseñá una estructura de trabajo cooperativo para [grado] en [área/tema].
+Incluí:
+• Roles claros para cada integrante del grupo (con descripción concreta)
+• Cómo armar los grupos (criterios pedagógicos, no solo afinidad)
+• Tarea grupal que requiera genuinamente la colaboración de todos
+• Cómo monitorear que todos participen
+• Evaluación individual + evaluación del grupo
+• Cómo cerrar la actividad reforzando el valor del trabajo conjunto
+• Qué hacer si un grupo no funciona bien`,
+        variants: ["Grupos de 3", "Grupos de 4", "Estaciones", "Rompecabezas de expertos", "Parejas pedagógicas"]
+      }
+    ]
+  },
+  {
+    id: "digital",
+    cat: "digital",
+    icon: "💻",
+    title: "Educación Digital e IA",
+    desc: "Ciudadanía digital, IA en educación, huella digital, pensamiento crítico digital, fake news y privacidad.",
+    prompts: [
+      {
+        title: "Actividad sobre verificación de información",
+        tags: ["primario", "secundario", "pensamiento crítico"],
+        text: `Diseñá una actividad para [grado] sobre cómo verificar si una información es confiable.
+Incluí:
+• Situación disparadora (noticia falsa o cadena de WhatsApp tipo)
+• Pasos para verificar: fuente, autor, fecha, otras fuentes, reverificación de imagen
+• Herramientas accesibles para chequear (sin requerir cuentas o suscripciones)
+• Práctica grupal con 3 ejemplos de distinto nivel de dificultad
+• Reflexión: ¿por qué compartimos sin verificar?
+• Compromiso final del grupo`,
+        variants: ["Para primario", "Para secundario", "Especial fake news científicas", "Especial contenido electoral"]
+      },
+      {
+        title: "Introducción a la IA: qué es y cómo funciona",
+        tags: ["primario alto", "secundario"],
+        text: `Diseñá una propuesta para explicar qué es la Inteligencia Artificial a estudiantes de [grado] de forma accesible y sin tecnicismos innecesarios.
+Incluí:
+• Analogía o metáfora inicial potente
+• Actividad que simule cómo aprende una IA (sin tecnología si no hay)
+• Ejemplos de IA que ya usan en su vida cotidiana
+• Debate: ¿qué puede hacer la IA? ¿qué NO puede hacer?
+• Reflexión ética: ¿quién es responsable de lo que hace una IA?
+• Actividad de producción final (dibujo, texto, debate, propuesta)`,
+        variants: ["Sin tecnología disponible", "Con computadoras", "Con chatbots de muestra", "Foco en ética"]
+      },
+      {
+        title: "Propuesta de ciudadanía digital",
+        tags: ["primario", "secundario", "ciudadanía digital"],
+        text: `Diseñá una propuesta sobre ciudadanía digital para [grado] centrada en [tema: privacidad, huella digital, redes sociales, ciberbullying, etc.].
+Incluí:
+• Situación real o verosímil para el grupo etario
+• Dilema o decisión que tienen que tomar
+• Información conceptual integrada en la actividad (no como clase magistral)
+• Debate o puesta en común con posiciones distintas
+• Compromisos personales al final
+• Cómo extender la conversación a las familias`,
+        variants: ["Privacidad online", "Redes sociales y autoestima", "Ciberbullying", "Huella digital", "Tiempo de pantalla"]
+      }
+    ]
+  },
+  {
+    id: "inclusion",
+    cat: "inclusion",
+    icon: "♿",
+    title: "Educación Inclusiva",
+    desc: "Adecuaciones, accesibilidad, apoyos visuales, anticipadores, instrucciones simplificadas e inclusión real.",
+    prompts: [
+      {
+        title: "Adecuación curricular para estudiante incluido",
+        tags: ["todos los niveles", "inclusión", "NEE"],
+        text: `Diseñá una adecuación curricular para un estudiante de [grado] con [descripción de las necesidades: TEA, DI, hipoacusia, etc.] que participe de la clase de [área/tema].
+Incluí:
+• Objetivo de aprendizaje adaptado (qué puede lograr este estudiante)
+• Adaptación de las actividades (sin excluirlo del grupo)
+• Materiales de apoyo (visual, concreto, simplificado)
+• Cómo participa del momento grupal o colectivo
+• Criterios de evaluación propios
+• Qué le pido al estudiante, qué al docente de apoyo, qué a los pares`,
+        variants: ["TEA", "Discapacidad intelectual", "Hipoacusia", "Baja visión", "Parálisis cerebral leve"]
+      },
+      {
+        title: "Anticipador para cambio de rutina",
+        tags: ["inicial", "primario", "TEA"],
+        text: `Creá el contenido de un anticipador para un estudiante de [nivel] con dificultades de adaptación a cambios, sobre [cambio de rutina: acto escolar, salida, visita, cambio de docente, etc.].
+Incluí:
+• Descripción del cambio en lenguaje simple y concreto
+• Secuencia paso a paso de lo que va a pasar
+• Información sensorial relevante (habrá ruido, muchas personas, etc.)
+• Lo que se espera de él/ella en lenguaje positivo
+• Opción de escape o regulación si lo necesita
+• Cómo presentarlo (texto + imagen / solo imagen)`,
+        variants: ["Acto escolar", "Salida educativa", "Evaluación especial", "Cambio de aula", "Nuevo docente"]
+      }
+    ]
+  },
+  {
+    id: "inicial",
+    cat: "inicial",
+    icon: "🌱",
+    title: "Nivel Inicial",
+    desc: "Juego, alfabetización emergente, motricidad, rincones, secuencias cortas, canciones y rutinas.",
+    prompts: [
+      {
+        title: "Secuencia de juego dramático con contenido",
+        tags: ["inicial", "juego", "contenido curricular"],
+        text: `Diseñá una secuencia de juego dramático / juego simbólico para [sala de N años] que trabaje [contenido: roles sociales, animales, situaciones de la vida, etc.].
+Incluí:
+• Propuesta de escenario y materiales para el espacio de juego
+• Cómo el docente entra en el juego sin dirigirlo
+• Contenidos curriculares que se activan naturalmente
+• Vocabulario que se quiere promover
+• Cómo hacer el cierre reflexivo después del juego
+• Variante para sala completa y variante para rincón pequeño`,
+        variants: ["Juego de roles sociales", "Juego con animales", "Tienda o mercado", "Hospital", "Viaje"]
+      },
+      {
+        title: "Rutina de inicio del día",
+        tags: ["inicial", "primario bajo", "rutinas"],
+        text: `Diseñá una rutina de inicio del día para [sala/grado] que sea predecible, cálida y que incluya contenido curricular.
+Incluí:
+• Bienvenida y registro de asistencia (de qué manera activa)
+• Actividad de calendario o clima (cómo hacerla significativa)
+• Momento de lengua oral (canción, poema, trabalenguas)
+• Activación del tema del día
+• Tiempo estimado: máximo 20 minutos
+• Cómo adaptarla para distintos ritmos de llegada`,
+        variants: ["Sala de 3", "Sala de 4", "Sala de 5", "1° grado"]
+      },
+      {
+        title: "Propuesta de rincones de aprendizaje",
+        tags: ["inicial", "rincones"],
+        text: `Diseñá una propuesta de trabajo por rincones para [sala de N años] centrada en [tema o contenido].
+Incluí:
+• 4 rincones posibles con descripción de materiales y propósito de cada uno
+• Cómo organizar la rotación
+• Qué hace el docente mientras los niños están en los rincones
+• Cómo registrar el trabajo en cada rincón
+• Cómo hacer el momento de puesta en común
+• Variantes según los materiales disponibles`,
+        variants: ["Con tecnología", "Sin tecnología", "Aire libre", "Biblioteca de aula", "Matemática y arte"]
+      }
+    ]
+  },
+  {
+    id: "secundario",
+    cat: "secundario",
+    icon: "🎓",
+    title: "Nivel Secundario",
+    desc: "Pensamiento crítico, argumentación, debates, proyectos complejos, investigación e interdisciplinariedad.",
+    prompts: [
+      {
+        title: "Secuencia argumentativa interdisciplinaria",
+        tags: ["secundario", "argumentación", "interdisciplinario"],
+        text: `Diseñá una secuencia para [año/nivel] que trabaje la argumentación escrita sobre [temática que cruce dos o más materias].
+Incluí:
+• Lectura crítica de textos con posiciones distintas
+• Análisis de estrategias argumentativas (sin necesidad de terminología técnica)
+• Escritura de borrador con feedback entre pares
+• Revisión con rúbrica co-construida
+• Versión final publicable (blog, diario escolar, carta, artículo)
+• Cómo involucrar a más de una materia
+• Evaluación del proceso y del producto`,
+        variants: ["Historia y Lengua", "Biología y Ética", "Geografía y Ciencias Sociales", "Filosofía y Literatura"]
+      },
+      {
+        title: "Proyecto de investigación escolar",
+        tags: ["secundario", "investigación"],
+        text: `Diseñá las etapas de un proyecto de investigación escolar para [año] sobre [tema o área].
+Incluí:
+• Cómo ayudar a los estudiantes a formular una pregunta investigable
+• Selección y evaluación de fuentes
+• Organización de la información
+• Construcción de una respuesta propia (no copia)
+• Presentación o comunicación final
+• Evaluación del proceso investigativo
+• Cómo diferenciar un proyecto de copiar y pegar`,
+        variants: ["Individual", "En parejas", "Grupal", "Con salida de campo", "Digital"]
+      },
+      {
+        title: "Evaluación auténtica para secundaria",
+        tags: ["secundario", "evaluación auténtica"],
+        text: `Diseñá una evaluación auténtica para [materia y año] sobre [contenido] que vaya más allá del examen tradicional.
+La tarea debe:
+• Simular una situación real donde ese conocimiento tiene sentido
+• Requerir transferencia (aplicar lo aprendido a situaciones nuevas)
+• Tener un destinatario real o verosímil para la producción
+• Evaluarse con criterios claros previamente conocidos
+• Incluir instancia de autoevaluación
+• Permitir que los estudiantes muestren lo que saben de distintas maneras
+Incluí ejemplos de tareas auténticas para ese contenido.`,
+        variants: ["Historia", "Biología", "Matemática", "Lengua", "Filosofía", "Economía"]
+      }
+    ]
+  }
+];
+
+// Build UI
+function buildApp() {
+  const main = document.getElementById('main-content');
+  
+  DATA.forEach((section, si) => {
+    const sec = document.createElement('div');
+    sec.className = 'section';
+    sec.dataset.cat = section.cat;
+    sec.dataset.search = (section.title + ' ' + section.desc + ' ' + section.prompts.map(p => p.title + ' ' + p.tags.join(' ')).join(' ')).toLowerCase();
+    sec.innerHTML = `
+      <div class="section-header">
+        <span class="section-number">${String(si + 1).padStart(2, '0')}</span>
+        <span class="section-icon">${section.icon}</span>
+        <span class="section-title">${section.title}</span>
+      </div>
+      <p class="section-desc">${section.desc}</p>
+      <div class="prompts-grid" id="grid-${section.id}"></div>
+    `;
+    main.appendChild(sec);
+    
+    const grid = document.getElementById(`grid-${section.id}`);
+    section.prompts.forEach((prompt, pi) => {
+      const card = document.createElement('div');
+      card.className = 'prompt-card';
+      card.dataset.search = (prompt.title + ' ' + prompt.tags.join(' ') + ' ' + prompt.text).toLowerCase();
+      
+      const tagsHtml = prompt.tags.map(t => {
+        let cls = 'tag';
+        if (['inicial','primario','secundario','todos los niveles','primario alto','4° a 6° grado','1° a 3° grado'].includes(t)) cls += ' nivel';
+        else if (['lengua','matemática','historia','geografía','cn','sociales'].some(a => t.includes(a))) cls += ' area';
+        return `<span class="${cls}">${t}</span>`;
+      }).join('');
+      
+      const variantsHtml = prompt.variants ? `
+        <div class="variant-section">
+          <div class="variant-label">Variantes</div>
+          <div class="variant-chips">
+            ${prompt.variants.map(v => `<span class="variant-chip" title="Reemplazá el contenido en corchetes por: ${v}">${v}</span>`).join('')}
+          </div>
+        </div>` : '';
+      
+      card.innerHTML = `
+        <div class="prompt-header" onclick="toggleCard(this.closest('.prompt-card'))">
+          <div class="prompt-label">
+            <div class="prompt-title">${prompt.title}</div>
+            <div class="prompt-tags">${tagsHtml}</div>
+          </div>
+          <div class="toggle-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <pre class="prompt-text">${prompt.text}</pre>
+          <button class="copy-btn" onclick="copyPrompt(this, \`${prompt.text.replace(/`/g, '\\`')}\`)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar prompt
+          </button>
+          ${variantsHtml}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+  
+  // Count
+  const total = DATA.reduce((acc, s) => acc + s.prompts.length, 0);
+  document.getElementById('total-prompts').textContent = total;
+}
+
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open', !wasOpen);
+}
+
+function copyPrompt(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> ¡Copiado!`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar prompt`;
+    }, 2000);
+  });
+}
+
+// Search & filter
+let activeFilter = 'all';
+
+document.getElementById('search-input').addEventListener('input', filterContent);
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeFilter = chip.dataset.filter;
+    filterContent();
+  });
+});
+
+function filterContent() {
+  const query = document.getElementById('search-input').value.toLowerCase().trim();
+  const sections = document.querySelectorAll('.section');
+  let anyVisible = false;
+  
+  sections.forEach(sec => {
+    const cards = sec.querySelectorAll('.prompt-card');
+    let sectionVisible = false;
+    
+    cards.forEach(card => {
+      const matchSearch = !query || card.dataset.search.includes(query);
+      const matchFilter = activeFilter === 'all' || card.dataset.search.includes(activeFilter);
+      const visible = matchSearch && matchFilter;
+      card.style.display = visible ? '' : 'none';
+      if (visible) sectionVisible = true;
+    });
+    
+    sec.style.display = sectionVisible ? '' : 'none';
+    if (sectionVisible) anyVisible = true;
+  });
+  
+  // Empty state
+  let empty = document.getElementById('empty-state');
+  if (!anyVisible) {
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.id = 'empty-state';
+      empty.className = 'empty-state';
+      empty.innerHTML = `<div class="big-emoji">🔍</div><p>No encontramos prompts para esa búsqueda.<br>Probá con otras palabras clave.</p>`;
+      document.getElementById('main-content').appendChild(empty);
+    }
+    empty.style.display = '';
+  } else if (empty) {
+    empty.style.display = 'none';
+  }
+}
+
+buildApp();
+</script>
+</body>
+</html>
